@@ -3,30 +3,24 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-    // clear old data
-    await prisma.order.deleteMany();
-    await prisma.product.deleteMany();
-    await prisma.user.deleteMany();
-    await prisma.suplier.deleteMany();
-    await prisma.stock.deleteMany();
 
     // create Users
-    const user = await prisma.user.createMany({
-        data:[
-            {name: "Nadi", email:"nadi@gmail.com"},
-            {name: "David", email:"david@gmail.com"},
-            {name: "Fanny", email:"fanny@gmail.com"},
-        ]
-    });
+    // const user = await prisma.user.createMany({
+    //     data:[
+    //         {name: "Nadi", email:"nadi@gmail.com"},
+    //         {name: "David", email:"david@gmail.com"},
+    //         {name: "Fanny", email:"fanny@gmail.com"},
+    //     ]
+    // });
 
     // create Supliers
-    const suplier = await prisma.suplier.createMany({
-        data:[
-            {name: "Suplier 1"},
-            {name: "Suplier 2"},
-            {name: "Suplier 3"},
-        ]
-    });
+    // const suplier = await prisma.suplier.createMany({
+    //     data:[
+    //         {name: "Suplier 1"},
+    //         {name: "Suplier 2"},
+    //         {name: "Suplier 3"},
+    //     ]
+    // });
 
     // create Products
     const products = await prisma.product.createMany({
@@ -41,22 +35,22 @@ async function main() {
     // create Stock
     const stock = await prisma.stock.createMany({
         data:[
-            {quantity: 14, productId: 1, suplierId:1},
-            {quantity: 7, productId: 2, suplierId:2},
-            {quantity: 9, productId: 3, suplierId:1},
-            {quantity: 4, productId: 4, suplierId:3},
+            {quantity: 14, productId: 1, supplierId:1},
+            {quantity: 7, productId: 2, supplierId:2},
+            {quantity: 9, productId: 3, supplierId:1},
+            {quantity: 4, productId: 4, supplierId:2},
         ]
     });
 
     // create Orders
-    await prisma.order.createMany({
-        data:[
-            {userId:1, productId:1, quantity:2},
-            {userId:1, productId:2, quantity:1},
-            {userId:2, productId:3, quantity:1},
-            {userId:3, productId:4, quantity:4},
-        ]
-    });
+    // await prisma.order.createMany({
+    //     data:[
+    //         {userId:1, productId:1, quantity:2},
+    //         {userId:1, productId:2, quantity:1},
+    //         {userId:2, productId:3, quantity:1},
+    //         {userId:3, productId:4, quantity:4},
+    //     ]
+    // });
 }
 
 main()

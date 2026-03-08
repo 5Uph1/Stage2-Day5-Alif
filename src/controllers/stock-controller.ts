@@ -13,7 +13,7 @@ export const addStock = async (req:Request, res:Response, next:any) => {
                 const product = await tx.stock.findFirst({
                     where: {
                         productId: Number(item.productId),
-                        suplierId: Number(item.suplierId)
+                        supplierId: Number(item.supplierId)
                     }
                 });
 
