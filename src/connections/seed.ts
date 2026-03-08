@@ -8,13 +8,13 @@ async function main() {
   await prisma.category.deleteMany();
   await prisma.user.deleteMany();
 
-  const user = await prisma.user.createMany({
-    data: [
-      { name: "David" },
-      { name: "Yanto" },
-      { name: "Faris" },
-    ],
-  });
+  // const user = await prisma.user.createMany({
+  //   data: [
+  //     { name: "David" },
+  //     { name: "Yanto" },
+  //     { name: "Faris" },
+  //   ],
+  // });
 
   const category = await prisma.category.createMany({
     data: [
